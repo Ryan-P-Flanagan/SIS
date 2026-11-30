@@ -24,10 +24,20 @@ public class Sorting
 			}
 			public static void sortGPA()
 			{
-				
+				Collections.sort(GroupProject.students, new GPASorter());
 			}
 			public static void sortPeriod()
 			{
-				
+				displayPeriodSorterMenu();
 			}
+			
+			
+			public static void displayPeriodSorterMenu()
+				{
+					System.out.println("Which period would you like to see?");
+					System.out.println("(1) period 1");
+					System.out.println("(2) period 2");
+					System.out.println("(3) period 3");
+					
+				}
 	}
