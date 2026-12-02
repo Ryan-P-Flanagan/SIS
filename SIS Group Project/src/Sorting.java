@@ -1,7 +1,9 @@
 import java.util.Collections;
+import java.util.Scanner;
 
 public class Sorting
 	{
+	static Scanner userIntInput = new Scanner(System.in);
 		public static void sortMenu()
 		{
 			int choice = SortStudents.choice();
@@ -24,10 +26,21 @@ public class Sorting
 			}
 			public static void sortGPA()
 			{
-				
+				Collections.sort(GroupProject.students, new GPASorter());
 			}
 			public static void sortPeriod()
 			{
-				
+				displayPeriodSorterMenu();
 			}
+			
+			
+			public static int displayPeriodSorterMenu()
+				{
+					System.out.println("Which period would you like to see?");
+					System.out.println("(1) period 1");
+					System.out.println("(2) period 2");
+					System.out.println("(3) period 3");
+					int selection = userIntInput.nextInt();
+					return selection;
+				}
 	}

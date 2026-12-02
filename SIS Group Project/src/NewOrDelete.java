@@ -36,12 +36,9 @@ public class NewOrDelete {
 		System.out.println("Third class?");
 		String classThree = userStringInput.nextLine();
 		System.out.println("Grade in that class?");
-		String gradeThree = userStringInput.nextLine().toUpperCase();
-
-		double gpa = calculateGPA(gradeOne, gradeTwo, gradeThree);
-
-		students.add(new Student(firstName, lastName, gpa, classOne, classTwo, classThree, gradeOne, gradeTwo, gradeThree));
-		System.out.println(firstName + " " + lastName + " has been added.");
+		char gradeThree = userCharInput.next().charAt(0);
+		
+		GroupProject.students.add(new Student(firstName, lastName, calculateGPA(gradeOne, gradeTwo, gradeThree), classOne, classTwo, classThree, gradeOne, gradeTwo, gradeThree));
 	}
 
 	public static void deleteStudent(ArrayList<Student> students)
