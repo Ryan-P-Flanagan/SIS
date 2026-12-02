@@ -36,19 +36,43 @@ public class GradesOrSchedule {
 		System.out.println("3) " + changingStudent.getClassThree() + changingStudent.getGradeThree());
 		
 		int classChoice = userIntInput.nextInt();
+		String gradeChange = "";
 		
 		switch (classChoice)
 		{
 			case 1:
-				System.out.println("You are changing the " + changingStudent.getGradeOne() + "in " + changingStudent.getClassOne());
+				System.out.println("You are changing the " + changingStudent.getGradeOne() + " in " + changingStudent.getClassOne());
 				System.out.println();
 				System.out.println("Please enter the new grade.");
 				
-				String gradeChange = userStringInput.nextLine();
+				gradeChange = userStringInput.nextLine();
 				changingStudent.setGradeOne(gradeChange);
 				
 				System.out.println(changingStudent.getFirstName() + "now has a " + changingStudent.getGradeOne() + " in " + changingStudent.getClassOne());
+				
+			case 2:
+				System.out.println("You are changing the " + changingStudent.getGradeTwo() + " in " + changingStudent.getClassTwo());
+				System.out.println();
+				System.out.println("Please enter the new grade.");
+				
+				gradeChange = userStringInput.nextLine();
+				changingStudent.setGradeTwo(gradeChange);
+				
+				System.out.println(changingStudent.getFirstName() + "now has a " + changingStudent.getGradeTwo() + " in " + changingStudent.getClassTwo());
+				
+			case 3:
+				System.out.println("You are changing the " + changingStudent.getGradeThree() + " in " + changingStudent.getClassThree());
+				System.out.println();
+				System.out.println("Please enter the new grade.");
+				
+				gradeChange = userStringInput.nextLine();
+				changingStudent.setGradeThree(gradeChange);
+				
+				System.out.println(changingStudent.getFirstName() + "now has a " + changingStudent.getGradeThree() + " in " + changingStudent.getClassThree());
+				
 		}
+		
+		changingStudent.setGpa(NewOrDelete.calculateGPA());
 	}
 	
 	public static void changeClass(ArrayList<Student> students)
